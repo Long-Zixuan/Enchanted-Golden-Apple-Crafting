@@ -1,8 +1,8 @@
 {
   "format_version": 2,
   "header": {
-    "name": "pack.name",
-    "description": "pack.description",
+    "name": "附魔金苹果合成与成就",
+    "description": "资源包",
     "uuid": "52fe56b6-9beb-48cf-9412-26526d1b206a",
     "version": [1, 0, 0],
     "min_engine_version": [1, 21, 0]

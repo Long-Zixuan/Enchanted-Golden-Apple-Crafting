@@ -1,8 +1,8 @@
 {
   "format_version": 2,
   "header": {
-    "name": "Enchanted Golden Apple Crafting",
-    "description": "Bring back the recipe for Enchanted Golden Apple!\nBy LoongLy",
+    "name": "附魔金苹果合成与成就",
+    "description": "行为包",
     "uuid": "c5c44fe5-1afd-4027-9243-414d0817934a",
     "version": [1, 0, 0],
     "min_engine_version": [1, 21, 0]
