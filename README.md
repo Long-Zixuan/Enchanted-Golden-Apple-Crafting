@@ -1,6 +1,5 @@
 # 附魔金苹果合成与成就（网易版）
 
-基岩版组件 [classic-enchanted-golden-apple-crafting](..) 的网易我的世界移植版。作者：LoongLy。
 
 包名 / 命名空间：`LS_EGAR`
 
