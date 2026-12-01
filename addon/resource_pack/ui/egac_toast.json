@@ -1,0 +1,51 @@
+{
+  "namespace": "egac_toast",
+  "main": {
+    "type": "screen",
+    "controls": [
+      {
+        "toast_panel": {
+          "type": "image",
+          "texture": "textures/ui/greyBorder",
+          "size": [260, 40],
+          "anchor_from": "top_right",
+          "anchor_to": "top_right",
+          "offset": [-5, 24],
+          "visible": false,
+          "controls": [
+            {
+              "icon": {
+                "type": "image",
+                "texture": "textures/items/apple_golden",
+                "size": [26, 26],
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [4, 0]
+              }
+            },
+            {
+              "title": {
+                "type": "label",
+                "text": "君临天下",
+                "color": [1.0, 1.0, 1.0],
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [34, -7]
+              }
+            },
+            {
+              "description": {
+                "type": "label",
+                "text": "获得附魔金苹果",
+                "color": [0.7, 0.7, 0.7],
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [34, 7]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
