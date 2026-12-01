@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "classic_e-gap_crafting:craft_enchanted_golden_apple_with_apple"
+        "recipes": "ench_golden_apple_crafting:craft_enchanted_golden_apple_with_apple"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "classic_e-gap_crafting:craft_enchanted_golden_apple_with_apple"
+      "ench_golden_apple_crafting:craft_enchanted_golden_apple_with_apple"
     ]
   }
 }
