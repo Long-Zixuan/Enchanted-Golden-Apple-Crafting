@@ -17,12 +17,7 @@ ServerSystem = serverApi.GetServerSystemCls()
 # 附魔金苹果的物品标识（网易版基于基岩版，兼容新旧两种写法）
 ITEM_IDS = ("minecraft:enchanted_golden_apple", "minecraft:appleEnchanted")
 
-# 成就弹窗触发标记（与资源包 ui/hud_screen.json 约定）
-TOAST_TRIGGER = "egac.toast"
-# 弹窗显示时长（单位：tick，20 tick = 1 秒）
-TOAST_TICKS = 100
-
-# 服务端 -> 客户端：播放升级音效
+# 服务端 -> 客户端：显示成就弹窗 + 播放升级音效
 EVENT_SHOW_ACHIEVEMENT = "LS_EGAR.showAchievement"
 # 客户端 -> 服务端：合成通知
 EVENT_CRAFT_ACHIEVEMENT = "LS_EGAR.onCraftAchievement"
@@ -34,8 +29,6 @@ class LS_EGARServerSystem(ServerSystem):
         ServerSystem.__init__(self, namespace, systemName)
         # 已获得成就的玩家 id，避免重复触发
         self.donePlayers = set()
-        # 弹窗倒计时：{玩家 id: 剩余 tick}
-        self.toastTimers = {}
         self.ListenEvent()
 
     def ListenEvent(self):
@@ -63,23 +56,6 @@ class LS_EGARServerSystem(ServerSystem):
             self,
             self.OnClientCraft
         )
-
-    def Update(self):
-        # 弹窗倒计时：到时间清空行动栏文字，弹窗随之隐藏
-        if not self.toastTimers:
-            return
-        finished = []
-        for playerId in self.toastTimers:
-            self.toastTimers[playerId] -= 1
-            if self.toastTimers[playerId] <= 0:
-                finished.append(playerId)
-        for playerId in finished:
-            try:
-                gameComp = serverApi.GetEngineCompFactory().CreateGame(playerId)
-                gameComp.SetOneTipMessage(playerId, "")
-            except Exception:
-                pass
-            del self.toastTimers[playerId]
 
     def OnActorAcquiredItem(self, args):
         itemDict = args.get("itemDict") or {}
@@ -120,12 +96,7 @@ class LS_EGARServerSystem(ServerSystem):
                 except Exception:
                     pass
 
-            # 2) 右上角成就弹窗：把行动栏文字设为触发标记，HUD 界面据此显示弹窗
-            gameComp = serverApi.GetEngineCompFactory().CreateGame(playerId)
-            gameComp.SetOneTipMessage(playerId, TOAST_TRIGGER)
-            self.toastTimers[playerId] = TOAST_TICKS
-
-            # 3) 通知客户端播放升级音效
+            # 2) 通知客户端显示成就弹窗 + 播放升级音效
             eventData = self.CreateEventData()
             self.NotifyToClient(playerId, EVENT_SHOW_ACHIEVEMENT, eventData)
         except Exception:
