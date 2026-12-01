@@ -1,0 +1,21 @@
+{
+    "schemaVersion": 1,
+    "id": "ls_enchantedgoldenapplecrafting",
+    "version": "1.0",
+    "name": "Enchanted Golden Apple Crafting",
+    "description": "Bring back the recipe for Enchantment Golden Apple!",
+    "authors": [
+        "LoongLy"
+    ],
+    "contact": {
+        "homepage": "https://modrinth.com/project/egac/",
+        "sources": "https://github.com/Long-Zixuan/Enchanted-Golden-Apple-Crafting",
+        "issues": "https://github.com/Long-Zixuan/Enchanted-Golden-Apple-Crafting/issues"
+    },
+    "license": "MIT",
+    "icon": "pack.png",
+    "environment": "*",
+    "depends": {
+        "fabric-resource-loader-v0": "*"
+    }
+}
