@@ -4,6 +4,6 @@ loaderVersion = '[1,)'
 license = 'MIT'
 showAsResourcePack = false
 mods = [
-	{ modId = 'ls_enchantedgoldenapplecrafting', version = '1.0', displayName = 'Enchanted Golden Apple Crafting', description = 'Bring back the recipe for Enchantment Golden Apple!', logoFile = 'pack.png', authors = 'LoongLy', displayURL = 'https://modrinth.com/project/egac/' },
+	{ modId = 'ls_enchantedgoldenapplecrafting', version = '2.0', displayName = 'Enchanted Golden Apple Crafting', description = 'Bring back the recipe for Enchantment Golden Apple!', logoFile = 'pack.png', authors = 'LoongLy', displayURL = 'https://modrinth.com/project/egac/' },
 ]
 issueTrackerURL = 'https://github.com/Long-Zixuan/Enchanted-Golden-Apple-Crafting/issues'
