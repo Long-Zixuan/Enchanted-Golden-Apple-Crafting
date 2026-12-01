@@ -1,0 +1,17 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Enchanted Golden Apple Crafting",
+    "description": "Resources for Enchanted Golden Apple Crafting.\nBy LoongLy",
+    "uuid": "52fe56b6-9beb-48cf-9412-26526d1b206a",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 21, 0]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "ab475a95-8557-4ee0-94c3-23f807f34501",
+      "version": [1, 0, 0]
+    }
+  ]
+}
