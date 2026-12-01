@@ -1,17 +1,29 @@
 {
   "format_version": 2,
   "header": {
-    "name": "Enchanted Golden Apple Crafting",
-    "description": "Resources for Enchanted Golden Apple Crafting.\nBy LoongLy",
+    "name": "pack.name",
+    "description": "pack.description",
     "uuid": "52fe56b6-9beb-48cf-9412-26526d1b206a",
-    "version": [1, 0, 0],
+    "version": [2, 0, 0],
     "min_engine_version": [1, 21, 0]
   },
   "modules": [
     {
       "type": "resources",
       "uuid": "ab475a95-8557-4ee0-94c3-23f807f34501",
-      "version": [1, 0, 0]
+      "version": [2, 0, 0]
     }
-  ]
+  ],
+   "dependencies": [
+    {
+        "uuid": "c5c44fe5-1afd-4027-9243-414d0817934a",
+        "version": [2,0,0]
+    }
+  ],
+   "metadata": {
+    "product_type": "addon",
+    "authors": [
+			"LoongLy"
+    ]
+  }
 }

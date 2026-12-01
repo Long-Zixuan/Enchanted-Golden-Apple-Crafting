@@ -4,27 +4,37 @@
     "name": "Enchanted Golden Apple Crafting",
     "description": "Bring back the recipe for Enchanted Golden Apple!\nBy LoongLy",
     "uuid": "c5c44fe5-1afd-4027-9243-414d0817934a",
-    "version": [1, 0, 0],
+    "version": [2, 0, 0],
     "min_engine_version": [1, 21, 0]
   },
   "modules": [
     {
       "type": "data",
       "uuid": "e1ca87cd-e721-4afa-b2a4-dbe13d47dd81",
-      "version": [1, 0, 0]
+      "version": [2, 0, 0]
     },
     {
       "type": "script",
       "language": "javascript",
       "uuid": "93d5c962-21a2-466f-9b6c-2d2b40155e50",
       "entry": "scripts/main.js",
-      "version": [1, 0, 0]
+      "version": [2, 0, 0]
     }
   ],
   "dependencies": [
     {
+        "uuid": "52fe56b6-9beb-48cf-9412-26526d1b206a",
+        "version": [2,0,0]
+    },
+    {
       "module_name": "@minecraft/server",
       "version": "1.8.0"
     }
-  ]
+  ],
+   "metadata": {
+    "product_type": "addon",
+    "authors": [
+			"LoongLy"
+    ]
+  }
 }
