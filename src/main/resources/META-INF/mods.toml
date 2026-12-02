@@ -1,0 +1,16 @@
+modLoader = "javafml"
+loaderVersion = "*"
+license = "LGPLv3"
+issueTrackerURL = ""
+
+[[mods]]
+displayTest = "IGNORE_SERVER_VERSION"
+modId = "egar"
+version = "${version}"
+isplayName="Enchanted Golden Apple Crafting And Achievement"
+displayURL="https://www.curseforge.com/minecraft/mc-mods/enchanted-golden-apple-crafting-and-achievement"
+logoFile="icon.png"
+credits=""
+authors="LoongLy"
+description='''Bring back the recipe and achievement for Enchantment Golden Apple!'''
+
