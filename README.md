@@ -35,6 +35,16 @@ LeviLamina/
 │  └─ enchanted-golden-apple-crafting/
 │     ├─ manifest.json
 │     └─ recipes/craft_enchanted_golden_apple_with_apple.json
+├─ resource_packs/                       # 成就弹窗 UI（原版右上角 toast）
+│  └─ enchanted-golden-apple-crafting/
+│     ├─ manifest.json
+│     ├─ ui/hud_screen.json
+│     └─ texts/*.lang
+├─ lang/                                # 成就广播的多语言翻译（ll::i18n）
+│  ├─ en_US.json
+│  ├─ zh_CN.json
+│  ├─ zh_TW.json
+│  └─ zh_HK.json
 └─ docs/
    └─ native-recipe-registration.md      # 原生配方注册 API 参考（可选）
 ```
@@ -78,9 +88,14 @@ xmake
 - Hook `Player::inventoryChanged`（合成/开箱/拾取/指令都会改变背包槽位）+ 内置
   `PlayerPickUpItemEvent` 兜底。
 - 按**世界**去重：`config/granted.txt` 记录 `世界ID|玩家UUID`，换新世界可再次获得，同世界重启不重复。
-- 触发时：给获得者发聊天提示 + 全服广播 + `LevelUp` 音效。
+- 触发时：右上角成就弹窗（资源包）+ 全服广播（按每个玩家语言翻译）+ `LevelUp` 音效。
 
-> 1.8.0 / 1.21.124 的 `ToastRequestPacket` 构造接口不可用，所以成就提示用聊天栏而非右上角 toast。
+> 1.8.0 / 1.21.124 的 `ToastRequestPacket` 构造接口不可用，所以弹窗用 `SetTitlePacket(Actionbar, "egac.toast")`
+> 触发 `resource_packs/` 里的 `ui/hud_screen.json` 自定义 toast 来还原原版效果。
+
+## i18n
+
+广播文案走 `ll::i18n`：`lang/<locale>.json` 按玩家 `Player::getLocaleCode()` 翻译，`{}` 为玩家名占位符。
 
 ## 配方
 
@@ -96,9 +111,9 @@ LeviLamina 模组（DLL）没有可用的原生注册配方 API（`Recipes::addS
 | 行为包配方 JSON | `behavior_packs/enchanted-golden-apple-crafting/recipes/…` |
 | `system.runInterval(…, 20)` 扫描背包 | hook `Player::inventoryChanged` + `PlayerPickUpItemEvent` |
 | `player.getDynamicProperty(FLAG_KEY)` 去重 | `config/granted.txt`（按世界持久化 UUID） |
-| `world.sendMessage(...)` 广播 | `Level::forEachPlayer` + `Player::sendMessage` |
+| `world.sendMessage(...)` 广播 | `Level::forEachPlayer` + `Player::sendMessage`（i18n 按玩家语言） |
 | `player.playSound("random.levelup")` | `Level::playSound(LevelSoundEvent::LevelUp, …)` |
-| 资源包 HUD 成就弹窗 | 聊天栏提示（1.8.0 的 toast 接口不可用） |
+| 资源包 HUD 成就弹窗 | `resource_packs/` 里的 `ui/hud_screen.json` + actionbar 触发 |
 
 ## 许可
 

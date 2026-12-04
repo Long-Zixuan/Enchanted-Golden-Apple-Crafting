@@ -41,6 +41,14 @@ if (Test-Path -LiteralPath $RpDir) {
     Copy-Item -Recurse -Force $RpDir $DestRp
 }
 
+# 3.5) Copy lang/ (i18n translations) into the mod folder
+$LangDir = Join-Path $Root "lang"
+if (Test-Path -LiteralPath $LangDir) {
+    $DestLang = Join-Path $BinDir "lang"
+    if (Test-Path -LiteralPath $DestLang) { Remove-Item -LiteralPath $DestLang -Recurse -Force }
+    Copy-Item -Recurse -Force $LangDir $DestLang
+}
+
 # 4) Zip the complete mod folder
 if (-not (Test-Path -LiteralPath $DistDir)) {
     New-Item -ItemType Directory -Path $DistDir -Force | Out-Null

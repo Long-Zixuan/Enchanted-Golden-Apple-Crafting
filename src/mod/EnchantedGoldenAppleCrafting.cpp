@@ -2,6 +2,7 @@
 
 #include "ll/api/event/EventBus.h"
 #include "ll/api/event/player/PlayerPickUpItemEvent.h"
+#include "ll/api/i18n/I18n.h"
 #include "ll/api/memory/Hook.h"
 #include "ll/api/mod/RegisterHelper.h"
 #include "ll/api/service/Bedrock.h"
@@ -87,10 +88,14 @@ void grantAchievement(Player& player) {
     //    会读取 $actionbar_text，渲染成右上角成就弹窗（标题 + 描述 + 图标）
     SetTitlePacket(SetTitlePacketPayload::TitleType::Actionbar, "egac.toast", std::nullopt).sendTo(player);
 
-    // 2) 聊天栏全服广播
-    const std::string message = player.getRealName() + " 获得成就「君临天下」";
-    level->forEachPlayer([&message](Player& p) {
-        p.sendMessage(message);
+    // 2) 聊天栏全服广播（按每个玩家自己的语言翻译，文件在 lang/<locale>.json）
+    const std::string achieverName = player.getRealName();
+    level->forEachPlayer([&achieverName](Player& p) {
+        const std::string tmpl = std::string(ll::i18n::getInstance().get(
+            "ench_golden_apple_crafting.chat.achievement",
+            p.getLocaleCode()
+        ));
+        p.sendMessage(fmt::format(fmt::runtime(tmpl), achieverName));
         return true; // 继续遍历
     });
 
@@ -130,6 +135,12 @@ EnchantedGoldenAppleCrafting& EnchantedGoldenAppleCrafting::getInstance() {
 }
 
 bool EnchantedGoldenAppleCrafting::load() {
+    // 加载 lang/ 下的翻译文件（ll/api/i18n）
+    if (auto res = ll::i18n::getInstance().load(getSelf().getLangDir()); !res) {
+        getSelf().getLogger().error("i18n load failed");
+        res.error().log(getSelf().getLogger());
+    }
+
     gDataPath = getSelf().getConfigDir() / "granted.txt";
     std::error_code ec;
     std::filesystem::create_directories(gDataPath.parent_path(), ec);
