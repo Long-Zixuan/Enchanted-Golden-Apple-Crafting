@@ -7,6 +7,7 @@
 #include "ll/api/service/Bedrock.h"
 
 #include "mc/deps/shared_types/legacy/LevelSoundEvent.h"
+#include "mc/network/packet/SetTitlePacket.h"
 #include "mc/world/actor/player/Player.h"
 #include "mc/world/item/ItemStack.h"
 #include "mc/world/level/Level.h"
@@ -14,6 +15,7 @@
 #include <algorithm>
 #include <filesystem>
 #include <fstream>
+#include <optional>
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -81,9 +83,9 @@ void grantAchievement(Player& player) {
 
     logger.info("Player {} earned the achievement", player.getRealName());
 
-    // 1) 给获得者单独发一条成就提示（1.8.0 / 1.21.124 的 toast 数据包构造接口不可用）
-    player.sendMessage("§6获得成就「君临天下」");
-    player.sendMessage("§7获得附魔金苹果");
+    // 1) 成就 UI：把 actionbar 文本设为触发标记，资源包里的 ui/hud_screen.json
+    //    会读取 $actionbar_text，渲染成右上角成就弹窗（标题 + 描述 + 图标）
+    SetTitlePacket(SetTitlePacketPayload::TitleType::Actionbar, "egac.toast", std::nullopt).sendTo(player);
 
     // 2) 聊天栏全服广播
     const std::string message = player.getRealName() + " 获得成就「君临天下」";
